@@ -7,10 +7,10 @@ import os
 app = Flask(__name__)
 
 # Load models once when app starts
-with open('models/logistic regression model.pkl', 'rb') as f:
+with open('models/logistic regression_model.pkl', 'rb') as f:
     model = pickle.load(f)
 
-with open('models/scaler.pkl', 'rb') as f:
+with open('models/scaler data.pkl', 'rb') as f:
     scaler = pickle.load(f)
 
 LOG_FILE = 'logs.csv'
@@ -54,7 +54,7 @@ def predict():
         # You can customize the meaning of prediction here (e.g. 0 = negative, 1 = positive)
         prediction_label = "Positive" if pred == 1 else "Negative"
 
-        return render_template('results.html', prediction=prediction_label, genes=gene_values)
+        return render_template('result.html', prediction=prediction_label, genes=gene_values)
 
     except Exception as e:
         return f"Error during prediction: {e}", 400
