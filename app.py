@@ -33,5 +33,6 @@ def predict():
     except Exception as e:
         return f"Error: {e}", 400
 
+# This is what gunicorn will look for
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(debug=False, host='0.0.0.0', port=5000)
