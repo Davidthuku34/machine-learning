@@ -4,13 +4,9 @@ import numpy as np
 
 app = Flask(__name__)
 
-# Load your trained model
+# Load your trained model (no scaler)
 with open('models/logistic regression_model.pkl', 'rb') as f:
     model = pickle.load(f)
-
-# Load your scaler
-with open('models/scaler data.pkl', 'rb') as f:
-    scaler = pickle.load(f)
 
 @app.route("/")
 def index():
@@ -28,11 +24,8 @@ def predict():
             float(request.form['gene5']),
         ]
 
-        # Scale input
-        scaled_features = scaler.transform([gene_values])
-
-        # Predict
-        pred = model.predict(scaled_features)[0]
+        # Predict without scaling
+        pred = model.predict([gene_values])[0]
         prediction_label = "Positive" if pred == 1 else "Negative"
 
         return render_template("result.html", prediction=prediction_label, genes=gene_values)
